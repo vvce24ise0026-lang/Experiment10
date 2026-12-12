@@ -10,20 +10,23 @@ pipeline {
 
         stage('Checkout Code') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/shivanitjvvce/program10.git'
+                echo 'Source code checked out from GitHub'
+                bat 'dir'
             }
         }
 
         stage('Application Build & Test') {
             steps {
-                echo 'Checking Python application'
-                bat 'python --version'
+                echo 'Checking application files'
+                bat 'if not exist app.py exit /b 1'
+                bat 'if not exist Dockerfile exit /b 1'
+                echo 'Application files verified successfully'
             }
         }
 
         stage('Build Docker Image') {
             steps {
+                bat 'docker --version'
                 bat 'docker build -t %IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
@@ -39,6 +42,7 @@ pipeline {
         success {
             echo 'Pipeline executed successfully!'
         }
+
         failure {
             echo 'Pipeline execution failed!'
         }
